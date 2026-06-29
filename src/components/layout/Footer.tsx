@@ -5,14 +5,13 @@ export default function Footer() {
     <footer className="mt-24 border-t border-slate-800 bg-slate-950 text-slate-300">
       <div className="mx-auto max-w-7xl px-6 py-14">
 
-        {/* INFO PRINCIPAL */}
         <div className="flex flex-col gap-10 md:flex-row md:items-start md:justify-between">
-          
+
           {/* Marca */}
           <div className="max-w-md">
             <div className="mb-4 flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-600 font-bold text-white">
-                M
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl font-bold text-white">
+                <img src="favicon.ico" alt="" />
               </div>
 
               <h2 className="font-bold text-white">
@@ -21,29 +20,52 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Información legal */}
-          <div className="flex gap-3 text-sm">
+          {/* Navegación + Legal */}
+          <div className="grid grid-cols-2 gap-12 text-sm">
+            {/* Navegación */}
+            <div className="flex flex-col gap-3">
 
-            <Link href="/contacto" className="hover:text-white">
-              Contacto
-            </Link>
+              <Link href="/" className="hover:text-white">
+                Inicio
+              </Link>
 
-            <Link href="/politica-privacidad" className="hover:text-white">
-              Política de privacidad
-            </Link>
+              <Link href="/monitores" className="hover:text-white">
+                Monitores
+              </Link>
 
-            <Link href="/aviso-legal" className="hover:text-white">
-              Aviso legal
-            </Link>
+              <Link href="/reviews" className="hover:text-white">
+                Reviews
+              </Link>
+
+              <Link href="/sobre-nosotros" className="hover:text-white">
+                Sobre nosotros
+              </Link>
+            </div>
+
+            {/* Información legal */}
+            <div className="flex flex-col gap-3">
+
+              <Link href="/contacto" className="hover:text-white">
+                Contacto
+              </Link>
+
+              <Link
+                href="/politica-privacidad"
+                className="hover:text-white"
+              >
+                Política de privacidad
+              </Link>
+
+              <Link href="/aviso-legal" className="hover:text-white">
+                Aviso legal
+              </Link>
+            </div>
           </div>
         </div>
 
-        {/* DIVISOR */}
         <div className="my-10 h-px bg-slate-800" />
 
-        {/* FOOTER BOTTOM */}
         <div className="flex flex-col items-center justify-between gap-4 text-xs text-slate-500 md:flex-row">
-          
           <p>
             © {new Date().getFullYear()} Los Mejores Monitores. Todos los derechos reservados.
           </p>

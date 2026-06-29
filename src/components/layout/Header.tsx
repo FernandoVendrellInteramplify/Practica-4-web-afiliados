@@ -9,8 +9,8 @@ export default function Header() {
           href="/"
           className="flex items-center gap-3"
         >
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-600 font-bold text-white shadow-lg">
-            M
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl font-bold text-white shadow-lg">
+            <img src="favicon.ico" alt="" />
           </div>
 
           <div>
