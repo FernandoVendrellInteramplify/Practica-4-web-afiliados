@@ -29,8 +29,10 @@ export default function MonitorCard({
         {/* BADGES */}
         <div className="flex items-center justify-between">
           <span className="rounded-full bg-indigo-100 px-3 py-1 text-[10px] font-bold uppercase tracking-wide text-indigo-700 sm:text-xs">
+          <Link href={`/monitores?brand=${monitor.brand_name.toLowerCase()}&panel=&size=&refresh_rate=&sort=score`}>
             {monitor.brand_name}
-          </span>
+          </Link>
+        </span>
 
           <span className="rounded-full bg-amber-100 px-2 py-1 text-xs font-bold text-amber-700 sm:px-3 sm:text-sm">
             ⭐ {monitor.score.toFixed(1)}
@@ -48,20 +50,29 @@ export default function MonitorCard({
         <div className="grid grid-cols-2 gap-3 rounded-xl bg-slate-50 p-3 text-xs sm:gap-4 sm:p-5 sm:text-sm">
           <div>
             <p className="text-slate-500">Panel</p>
-            <p className="font-semibold text-slate-800">
+
+            <Link
+              href={`/monitores?brand=&panel=${monitor.panel}&size=&refresh_rate=&sort=score`}
+              className="font-semibold text-slate-800 transition hover:text-indigo-600"
+            >
               {monitor.panel ?? "-"}
-            </p>
+            </Link>
           </div>
 
           <div>
             <p className="text-slate-500">Hz</p>
-            <p className="font-semibold text-slate-800">
+
+            <Link
+              href={`/monitores?brand=&panel=&size=&refresh_rate=${monitor.refresh_rate}&sort=score`}
+              className="font-semibold text-slate-800 transition hover:text-indigo-600"
+            >
               {monitor.refresh_rate ?? "-"}
-            </p>
+            </Link>
           </div>
 
           <div>
             <p className="text-slate-500">Resolución</p>
+
             <p className="font-semibold text-slate-800">
               {monitor.resolution ?? "-"}
             </p>
@@ -69,9 +80,13 @@ export default function MonitorCard({
 
           <div>
             <p className="text-slate-500">Tamaño</p>
-            <p className="font-semibold text-slate-800">
+
+            <Link
+              href={`/monitores?brand=&panel=&size=${monitor.size}&refresh_rate=&sort=score`}
+              className="font-semibold text-slate-800 transition hover:text-indigo-600"
+            >
               {monitor.size ? `${monitor.size}"` : "-"}
-            </p>
+            </Link>
           </div>
         </div>
 

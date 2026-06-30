@@ -147,7 +147,7 @@ export default function FeaturedCarousel({
                         monitor.image ??
                         "https://picsum.photos/900/600"
                       }
-                      alt={monitor.name}
+                      alt={`${monitor.name} - Review y análisis`}
                       className="max-h-full max-w-full object-contain transition duration-500 group-hover:scale-105"
                     />
                   </div>
@@ -155,29 +155,40 @@ export default function FeaturedCarousel({
 
                 <div className="p-6">
                   <span className="rounded-full bg-indigo-100 px-3 py-1 text-xs font-semibold text-indigo-700">
-                    {monitor.brand_name}
+                    <Link
+                      href={`/monitores?brand=${monitor.brand_name.toLowerCase()}&panel=&size=&refresh_rate=&sort=score`}
+                    >
+                      {monitor.brand_name}
+                    </Link>
                   </span>
 
-                  <Link
-                    href={`/monitores/${monitor.slug}`}
-                  >
+                  <Link href={`/monitores/${monitor.slug}`}>
                     <h3 className="mt-4 line-clamp-2 text-2xl font-bold text-slate-900 transition hover:text-indigo-600">
                       {monitor.name}
                     </h3>
                   </Link>
 
                   <div className="mt-5 flex flex-wrap gap-2">
-                    <span className="rounded-lg bg-slate-100 px-3 py-1 text-sm">
+                    <Link
+                      href={`/monitores?brand=&panel=${monitor.panel?.toString()}&size=&refresh_rate=&sort=score`}
+                      className="rounded-lg bg-slate-100 px-3 py-1 text-sm transition hover:bg-indigo-100 hover:text-indigo-700"
+                    >
                       {monitor.panel}
-                    </span>
+                    </Link>
 
-                    <span className="rounded-lg bg-slate-100 px-3 py-1 text-sm">
+                    <Link
+                      href={`/monitores?brand=&panel=&size=&refresh_rate=${monitor.refresh_rate}&sort=score`}
+                      className="rounded-lg bg-slate-100 px-3 py-1 text-sm transition hover:bg-indigo-100 hover:text-indigo-700"
+                    >
                       {monitor.refresh_rate} Hz
-                    </span>
+                    </Link>
 
-                    <span className="rounded-lg bg-slate-100 px-3 py-1 text-sm">
+                    <Link
+                      href={`/monitores?brand=&panel=&size=${monitor.size}&refresh_rate=&sort=score`}
+                      className="rounded-lg bg-slate-100 px-3 py-1 text-sm transition hover:bg-indigo-100 hover:text-indigo-700"
+                    >
                       {monitor.size}"
-                    </span>
+                    </Link>
                   </div>
 
                   <div className="mt-6 flex items-center justify-between">
@@ -226,6 +237,22 @@ export default function FeaturedCarousel({
           ))}
         </div>
       </div>
+      <section className="mx-auto max-w-6xl px-6 py-20">
+        <h2 className="text-4xl font-bold">
+        ¿Cómo elegir el mejor monitor?
+        </h2>
+        <div className="mt-8 space-y-6 leading-8 text-slate-700">
+        <p>
+        Elegir un monitor depende del uso que vayas a darle...
+        </p>
+        <p>
+        Los jugadores suelen buscar paneles IPS u OLED con 144 Hz o superiores...
+        </p>
+        <p>
+        Si trabajas con fotografía o edición de vídeo...
+        </p>
+        </div>
+      </section>
     </section>
   );
 }

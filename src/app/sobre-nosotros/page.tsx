@@ -13,9 +13,22 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Sobre nosotros",
+  title: "Sobre nosotros | Los Mejores Monitores",
   description:
-    "Conoce el proyecto Los Mejores Monitores y nuestra forma de analizar y recomendar monitores.",
+    "Conoce el equipo detrás de Los Mejores Monitores. Descubre cómo analizamos monitores gaming, OLED, IPS, 4K y ultrawide y cómo elaboramos nuestras comparativas y recomendaciones.",
+  keywords: [
+    "sobre nosotros",
+    "reviews monitores",
+    "comparativas monitores",
+    "monitores gaming",
+    "monitor OLED",
+    "monitor IPS",
+    "mejores monitores",
+    "análisis de monitores",
+  ],
+  alternates: {
+    canonical: "/sobre-nosotros",
+  },
 };
 
 export default function AboutPage() {
@@ -223,6 +236,48 @@ export default function AboutPage() {
           </p>
         </div>
       </section>
+      <section className="mx-auto max-w-5xl px-6 pb-24 ">
+      <h2 className="text-3xl font-black text-slate-900">
+        Preguntas frecuentes
+      </h2>
+
+      <div className="mt-10 space-y-8">
+        <div>
+          <h3 className="text-xl font-bold">
+            ¿Probáis todos los monitores?
+          </h3>
+
+          <p className="mt-3 leading-8 text-slate-700">
+            Combinamos especificaciones oficiales, análisis especializados,
+            experiencia de usuarios y comparativas para elaborar nuestras
+            recomendaciones de forma objetiva.
+          </p>
+        </div>
+
+        <div>
+          <h3 className="text-xl font-bold">
+            ¿Actualizáis las comparativas?
+          </h3>
+
+          <p className="mt-3 leading-8 text-slate-700">
+            Sí. Revisamos periódicamente precios, disponibilidad y nuevos modelos
+            para mantener nuestras recomendaciones actualizadas.
+          </p>
+        </div>
+
+        <div>
+          <h3 className="text-xl font-bold">
+            ¿Cómo elegís los mejores monitores?
+          </h3>
+
+          <p className="mt-3 leading-8 text-slate-700">
+            Valoramos calidad del panel, resolución, frecuencia de actualización,
+            tiempo de respuesta, ergonomía, conectividad y relación
+            calidad-precio.
+          </p>
+        </div>
+      </div>
+    </section>
     </main>
   );
 }

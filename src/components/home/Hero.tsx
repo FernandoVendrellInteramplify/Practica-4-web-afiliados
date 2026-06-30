@@ -46,6 +46,14 @@ export default function Hero({
               Explorar catálogo
             </a>
           </div>
+          <section className="animate-fade-left delay-400 mt-14 max-w-2xl text-slate-300 leading-8">
+          <p>
+          En Los Mejores Monitores analizamos cientos de modelos para ayudarte
+          a elegir el monitor perfecto según tu presupuesto y necesidades.
+          Comparamos monitores gaming, profesionales, OLED, IPS, 4K y ultrawide
+          utilizando criterios objetivos.
+          </p>
+          </section>
 
           <div className="animate-fade-left delay-500 mt-12 flex gap-8">
             <div>
@@ -72,14 +80,18 @@ export default function Hero({
                 src={
                 featuredMonitor.image ?? "https://picsum.photos/900/700"
                 }
-                alt={featuredMonitor.name}
+                alt={`${featuredMonitor.name} - Review y análisis`}
                 className="max-h-full max-w-full object-contain transition duration-700 hover:scale-105"
             />
             </div>
 
             <div className="mt-8">
               <span className="rounded-full bg-indigo-500 px-3 py-1 text-xs font-bold uppercase tracking-wide text-white">
-                {featuredMonitor.brand_name}
+                <Link
+                  href={`/monitores?brand=${featuredMonitor.brand_name.toLowerCase()}&panel=&size=&refresh_rate=&sort=score`}
+                >
+                  {featuredMonitor.brand_name}
+                </Link>
               </span>
 
               <h2 className="mt-4 text-3xl font-bold text-white">
@@ -87,13 +99,21 @@ export default function Hero({
               </h2>
 
               <div className="mt-6 flex flex-wrap gap-2">
-                <span className="rounded-lg bg-white/10 px-3 py-2 text-white">
+                <Link
+                  href={`/monitores?brand=&panel=${
+                    featuredMonitor.panel
+                  }&size=&refresh_rate=&sort=score`}
+                  className="rounded-lg bg-white/10 px-3 py-2 text-white transition hover:bg-white/20"
+                >
                   {featuredMonitor.panel}
-                </span>
+                </Link>
 
-                <span className="rounded-lg bg-white/10 px-3 py-2 text-white">
+                <Link
+                  href={`/monitores?brand=&panel=&size=&refresh_rate=${featuredMonitor.refresh_rate}&sort=score`}
+                  className="rounded-lg bg-white/10 px-3 py-2 text-white transition hover:bg-white/20"
+                >
                   {featuredMonitor.refresh_rate} Hz
-                </span>
+                </Link>
 
                 <span className="rounded-lg bg-white/10 px-3 py-2 text-white">
                   {featuredMonitor.resolution}
